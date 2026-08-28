@@ -1,5 +1,5 @@
 ---
-title: "Roblox Account Verification with VanguardTSB"
+title: "Roblox Account Verification for TSB Discord Servers"
 sidebarTitle: "Verification"
 description: "Link your Discord account to your Roblox profile so VanguardTSB can assign roles, track stats, and gate features across your TSB server."
 ---
@@ -29,13 +29,13 @@ Verification is the foundation of VanguardTSB. By linking a member's Discord acc
 
 ## What Gets Linked
 
-When a member successfully verifies, VanguardTSB stores the following data in its PostgreSQL database:
+When a member successfully verifies, VanguardTSB securely stores the following data to power cross-feature identity checks:
 
 <CardGroup cols={2}>
-  <Card title="Discord Identity" icon="discord">
-    The member's Discord user ID is recorded as the primary key for the link. This never changes even if the member changes their Discord username.
+  <Card title="Discord Identity" icon="discord" href="/features/verification">
+    The member's Discord user ID is recorded as the primary identifier for the link. This never changes even if the member changes their Discord username.
   </Card>
-  <Card title="Roblox Identity" icon="gamepad">
+  <Card title="Roblox Identity" icon="gamepad" href="/features/verification">
     The Roblox user ID, username, and display name are all captured at the time of verification and tied to the Discord identity.
   </Card>
 </CardGroup>
