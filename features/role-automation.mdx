@@ -1,0 +1,52 @@
+---
+title: "Automate Discord Roles Based on Roblox Data"
+sidebarTitle: "Role Automation"
+description: "Automatically assign and manage Discord roles using verified Roblox identity data, keeping your server's role structure accurate without manual effort."
+---
+
+VanguardTSB can automatically assign and remove Discord roles based on the Roblox data attached to a verified member's account. This removes the need for moderators to manually hand out roles and ensures your server's hierarchy always reflects real, up-to-date identity information pulled directly from Roblox.
+
+## How Role Automation Works
+
+When a member completes the [verification](/features/verification) flow, VanguardTSB immediately evaluates their linked Roblox profile against the role mappings you have configured for your server. If their data matches a configured criterion, the corresponding Discord role is assigned automatically — no moderator action required.
+
+The evaluation runs at the moment of verification, and again whenever a member re-verifies or your configuration is updated. This means your role assignments stay current even as member data changes over time.
+
+## Setting Up Roles
+
+<Steps>
+  <Step title="Open the VanguardTSB dashboard">
+    Navigate to [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) and sign in with the Discord account that has administrator permissions in your server.
+  </Step>
+  <Step title="Go to server configuration">
+    Select your server from the list of managed servers and open the server configuration section.
+  </Step>
+  <Step title="Map Discord roles to Roblox criteria">
+    In the role automation settings, create mappings that link specific Discord roles to the Roblox conditions you want to check. Save each mapping before moving on.
+  </Step>
+  <Step title="Save your configuration">
+    Apply your changes. VanguardTSB will use the updated mappings the next time any member verifies or re-verifies in your server.
+  </Step>
+</Steps>
+
+<Tip>
+  For a full overview of every available configuration option, visit your server's configuration page on the dashboard at [https://vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com). Advanced options such as role stacking and conditional logic are all managed from there.
+</Tip>
+
+## Role Hierarchy
+
+Discord enforces a strict role hierarchy: a bot can only assign or remove roles that sit **below** its own highest role in the role list.
+
+<Warning>
+  Make sure VanguardTSB's bot role is positioned **above every role it needs to manage** in your server's role hierarchy. If the bot's role is below a target role, Discord will block the assignment and the member will not receive that role after verifying. Adjust the role order in **Server Settings → Roles** to fix this.
+</Warning>
+
+## Automatic Updates
+
+Role assignments are not a one-time event. Members can re-run `/verify` at any time to trigger a fresh evaluation of their Roblox data against your current role configuration. This is useful when:
+
+- A member's Roblox data has changed since they last verified
+- You have updated your role mappings and want existing members to receive the new roles
+- A member's role was accidentally removed and needs to be restored
+
+Encourage members to re-verify after you push configuration changes so the new mappings take effect across your whole membership.

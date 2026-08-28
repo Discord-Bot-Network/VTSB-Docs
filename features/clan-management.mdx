@@ -1,0 +1,49 @@
+---
+title: "Clan Management and War Tracking in VanguardTSB"
+sidebarTitle: "Clan Management"
+description: "Declare clan wars, manage structured phases, record outcomes, and build alliances between TSB clans directly inside your Discord server."
+---
+
+VanguardTSB gives TSB clan servers a structured set of tools to organise competitive activity without leaving Discord. Admins can declare wars against rival clans, move those wars through defined phases, record results, and maintain a network of alliances — all tracked through the bot and visible to your whole community.
+
+## Clan Wars
+
+A clan war is a formal competitive declaration between two clans. Once declared, the war is tracked by VanguardTSB so your members always know the current status, who you are fighting, and what phase the war is in.
+
+Declaring a war creates a record that persists until it is resolved or cancelled. Server administrators manage the full lifecycle — from the initial declaration through to a recorded outcome — using bot commands.
+
+<Info>
+  Clan war data is tied to your server's configuration. To set up the channels, roles, and permissions VanguardTSB uses for war announcements and phase transitions, visit the web dashboard at [https://vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) and navigate to your server configuration.
+</Info>
+
+## Phases
+
+Phases give clan wars a structured, step-by-step progression instead of a single binary state. Administrators can define and advance phases to represent meaningful stages in the conflict — for example, moving from an active war into a cooldown or finalisation period.
+
+When a phase ends, administrators trigger the transition manually, giving the clan leadership full control over the pace and cadence of competition. Each phase transition can trigger bot announcements to keep your community informed in real time.
+
+## Alliance Management
+
+Alliances let you formally record relationships between friendly clans or servers. VanguardTSB tracks which alliances are active, making it easy for members to understand your server's diplomatic standing at a glance.
+
+Setting up an alliance requires administrator permissions. Once established, alliance data is stored in your server configuration and can be updated or dissolved at any time through bot commands.
+
+## War Declarations
+
+When you are ready to declare a war, use the relevant bot command and specify the opposing clan. VanguardTSB logs the declaration with a timestamp and links it to your server's war history. From that point, all phase transitions and outcome records are attached to the same declaration entry, giving you a complete audit trail.
+
+War declarations and their outcomes are scoped to your server, so only members of your community can see them unless you configure shared announcement channels with allied servers.
+
+## Frequently Asked Questions
+
+<Accordion title="Can I declare a war against multiple clans at once?">
+  VanguardTSB tracks each war declaration as a separate record. You can have multiple active war records running simultaneously, each with its own independent phase progression. There is no hard limit enforced by the bot, but keep in mind that managing many concurrent wars increases the administrative overhead for your moderation team.
+</Accordion>
+
+<Accordion title="How are war outcomes recorded?">
+  When a war concludes, an administrator records the outcome using the appropriate bot command. The result — whether a win, loss, or draw — is attached to the original declaration and stored in your server's war history. Once recorded, the outcome is visible to your members and contributes to your clan's tracked record.
+</Accordion>
+
+<Accordion title="What happens when a war phase ends?">
+  Ending a phase does not automatically close the war. Administrators manually advance the war to the next phase or mark it as concluded once the current phase is complete. This gives your leadership full control over timing and prevents wars from being closed prematurely due to automated triggers.
+</Accordion>

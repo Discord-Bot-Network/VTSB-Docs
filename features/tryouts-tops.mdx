@@ -1,0 +1,52 @@
+---
+title: "Run Tryouts and Tops Leaderboards with VanguardTSB"
+sidebarTitle: "Tryouts & Tops"
+description: "Use VanguardTSB to run structured TSB clan tryouts with phase progression, and track top players through admin-reviewed kill count leaderboards."
+---
+
+VanguardTSB gives TSB clan servers a structured toolkit for two of the most active parts of community management: recruiting new members through organised tryouts, and recognising skilled players through Tops leaderboards. Both systems are managed through bot commands and are designed to reduce the manual workload on your moderation team.
+
+## Tryouts
+
+Tryouts let server administrators run structured recruitment sessions with clearly defined stages. When a tryout is open, members can apply through the bot. Administrators control when the tryout opens and closes, can track applicants, and manage each submission through the process.
+
+Because tryouts are tied to your server configuration, the bot can enforce rules such as requiring membership verification before allowing someone to apply, and can notify relevant roles when a new submission arrives.
+
+<Note>
+  Members must be verified before they can participate in tryouts. Verification links their Discord account to their Roblox identity, which VanguardTSB uses to validate applicant data. If a member has not yet verified, direct them to the [Verification](/features/verification) page to get started.
+</Note>
+
+## Tops Leaderboard
+
+The Tops feature lets your community track and celebrate top-performing players based on kill counts. Members submit their kill counts through the bot, and administrators review those submissions before they appear on the leaderboard. This review step prevents inaccurate or inflated entries from reaching the public ranking.
+
+Tops data is scoped to your server, so your leaderboard reflects your community's activity rather than a global ranking across all VanguardTSB servers.
+
+## Phases
+
+Phases give both tryouts and related competitive processes a structured, step-by-step progression. Administrators define the phases relevant to their tryout format — for example:
+
+<Tabs>
+  <Tab title="Example Tryout Flow">
+    | Phase | Description |
+    | --- | --- |
+    | **Apply** | The tryout is open and members can submit applications |
+    | **Test** | Applicants are tested in-game; no new applications accepted |
+    | **Result** | Administrators review performance and announce outcomes |
+  </Tab>
+  <Tab title="Managing Phases">
+    Administrators manually advance the tryout from one phase to the next using bot commands. Each transition can trigger a bot announcement so members always know where the tryout stands. Phases can be customised to match your server's specific tryout format.
+  </Tab>
+</Tabs>
+
+This phased approach keeps your recruitment process transparent and prevents confusion about what stage the tryout is currently in.
+
+## Kill Count Submissions
+
+Members submit their kill counts using the relevant bot command. Each submission is recorded with the member's verified Roblox identity and a timestamp, then held for administrator review before appearing on the Tops leaderboard.
+
+<Info>
+  Kill count submissions are stored as part of your server's data in VanguardTSB's PostgreSQL database. Refer to the [Privacy Policy](https://vtsb.discord-bot-network.com/privacy) for full details on how this data is collected, stored, and retained.
+</Info>
+
+Administrators can approve or reject submissions through the dashboard or bot commands. Rejected submissions are discarded and the member can be notified to resubmit with correct evidence.

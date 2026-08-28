@@ -1,0 +1,63 @@
+---
+title: "Roblox Account Verification with VanguardTSB"
+sidebarTitle: "Verification"
+description: "Link your Discord account to your Roblox profile so VanguardTSB can assign roles, track stats, and gate features across your TSB server."
+---
+
+Verification is the foundation of VanguardTSB. By linking a member's Discord account to their Roblox account, your server can enforce identity checks, automatically assign roles, and ensure every participant in tryouts, Tops leaderboards, and clan wars is who they claim to be. Without verification, most VanguardTSB features remain unavailable to that member.
+
+## How Verification Works
+
+<Steps>
+  <Step title="Run /verify">
+    The member runs the `/verify` slash command in your server's designated verification channel. VanguardTSB responds with a verification prompt.
+  </Step>
+  <Step title="Complete the Cloudflare Turnstile challenge">
+    A Cloudflare Turnstile security challenge appears inside the prompt. The member must complete this interactive challenge before proceeding.
+  </Step>
+  <Step title="Enter a Roblox username">
+    After passing the security challenge, the member enters their Roblox username into the provided field. VanguardTSB looks up the corresponding Roblox account.
+  </Step>
+  <Step title="Confirmation and role assignment">
+    VanguardTSB confirms the link and immediately applies any Discord roles your server has configured for verified members. The member is now verified and ready to use all bot features.
+  </Step>
+</Steps>
+
+<Note>
+  Cloudflare Turnstile is an invisible-first challenge that distinguishes real users from automated scripts. It prevents bots and spammers from bulk-creating fake verified accounts in your server.
+</Note>
+
+## What Gets Linked
+
+When a member successfully verifies, VanguardTSB stores the following data in its PostgreSQL database:
+
+<CardGroup cols={2}>
+  <Card title="Discord Identity" icon="discord">
+    The member's Discord user ID is recorded as the primary key for the link. This never changes even if the member changes their Discord username.
+  </Card>
+  <Card title="Roblox Identity" icon="gamepad">
+    The Roblox user ID, username, and display name are all captured at the time of verification and tied to the Discord identity.
+  </Card>
+</CardGroup>
+
+This pairing is what allows VanguardTSB to cross-reference in-game identity with Discord membership for every downstream feature, from role automation to kill-count submissions.
+
+## Role Assignment
+
+After verification completes, VanguardTSB can automatically evaluate the member's Roblox data and assign or remove Discord roles according to your server's configuration. This keeps your role structure accurate without any manual work from moderators.
+
+To learn how to map Roblox criteria to specific Discord roles, see [Role Automation](/features/role-automation).
+
+## Managing Your Linked Account
+
+Members can view, review, and manage all of their linked Roblox accounts by visiting the VanguardTSB account dashboard at [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account). Sign in with Discord to see which Roblox accounts are currently linked to your profile.
+
+<Warning>
+  Unlinking a Roblox account from your profile deletes the associated verification data. Once removed, VanguardTSB will no longer recognize you as verified in any server that relied on that link, and you will need to re-verify to regain access to gated features.
+</Warning>
+
+Members can also contact the support server to request full deletion of their verification data at any time.
+
+<Tip>
+  Create a dedicated `#verify` channel in your server and restrict it so only the `/verify` command is usable there. Point new members to that channel in your onboarding flow to keep your main channels clean and make verification easy to find.
+</Tip>

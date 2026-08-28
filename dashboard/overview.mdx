@@ -1,0 +1,50 @@
+---
+title: "VanguardTSB Web Dashboard Overview"
+sidebarTitle: "Overview"
+description: "Explore the VanguardTSB web dashboard — a visual interface for server admins to configure the bot, manage accounts, and monitor system status."
+---
+
+The VanguardTSB web dashboard at [https://vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) gives server administrators a visual interface for configuring and managing every aspect of VanguardTSB without needing to run bot commands. From here you can set up verification channels, manage role mappings, activate Premium, and check live system status — all in one place.
+
+## What You Can Do in the Dashboard
+
+<CardGroup cols={2}>
+  <Card title="Server Configuration" icon="sliders" href="/dashboard/server-configuration">
+    Customize verification channels, role mappings, clan settings, tryout phases, and security options for your Discord server.
+  </Card>
+  <Card title="Account Management" icon="user" href="/dashboard/account">
+    Link and unlink your Roblox account, view your public profile, and see the servers where you hold a verified status.
+  </Card>
+  <Card title="Premium Activation" icon="star" href="/premium/overview">
+    Upgrade your server to VanguardTSB Premium for $3 USD/month and unlock advanced features via Polar or PayPal.
+  </Card>
+  <Card title="System Status" icon="signal" href="/support/status">
+    Check live uptime for the bot, database, helper service, and web dashboard — all systems in one view.
+  </Card>
+</CardGroup>
+
+## Signing In
+
+<Steps>
+  <Step title="Open the dashboard">
+    Visit [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) in your browser.
+  </Step>
+  <Step title="Log in with Discord">
+    Click **Log in** and complete the Discord OAuth authorization prompt. Grant the requested permissions so VanguardTSB can identify your account and the servers you manage.
+  </Step>
+  <Step title="Select your server">
+    After authorizing, your dashboard home displays every server where VanguardTSB is installed and you hold the **Manage Server** permission. Select a server to open its configuration panel.
+  </Step>
+</Steps>
+
+## Dashboard Requirements
+
+To access the configuration panel for a server, you must be a server administrator with the **Manage Server** permission on that server. Servers where VanguardTSB is not yet installed will not appear in your server list — invite the bot first, then return to the dashboard.
+
+<Note>
+  Dashboard sign-in depends on two essential cookies: **session_token** (maintains your login session for 7 days) and **auth_state** (holds the OAuth authentication state for the duration of the sign-in flow). Blocking these cookies will prevent you from logging in to the dashboard.
+</Note>
+
+<Tip>
+  All traffic between your browser and the VanguardTSB dashboard is encrypted with HTTPS/TLS, protecting your Discord credentials and session data in transit.
+</Tip>

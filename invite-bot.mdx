@@ -1,0 +1,60 @@
+---
+title: "How to Add VanguardTSB to Your Discord Server"
+sidebarTitle: "Invite Bot"
+description: "Add VanguardTSB to your Discord server in minutes — visit the website, authorize the bot, accept permissions, and you're ready to configure."
+---
+
+Adding VanguardTSB to your Discord server is the first step to bringing Roblox verification, clan management, and role automation to your community. The invite process goes through Discord's standard OAuth authorization flow, so you review exactly what permissions the bot is requesting before it joins. Follow the steps below to get VanguardTSB into your server and ready to configure.
+
+## Invite Steps
+
+<Steps>
+  <Step title="Visit the VanguardTSB Website">
+    Go to [vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) and click the **Add to Server** button on the homepage. This opens Discord's bot authorization screen directly. Make sure you're already logged in to Discord in your browser, or Discord will prompt you to sign in first.
+  </Step>
+
+  <Step title="Select Your Server">
+    On the Discord authorization screen, open the **Add to Server** dropdown and select the server you want VanguardTSB to join. Only servers where you have the **Manage Server** or **Administrator** permission will appear in this list. If your server isn't showing up, confirm your role permissions with the server owner.
+  </Step>
+
+  <Step title="Review and Accept the Bot Permissions">
+    Discord displays the full list of permissions VanguardTSB is requesting. Review each permission carefully — these are the minimum permissions the bot needs to function correctly. Leave all permissions enabled and click **Authorize** to confirm. Removing required permissions at this stage will cause certain features to stop working.
+  </Step>
+
+  <Step title="Complete the Security Challenge if Prompted">
+    Discord may display a Cloudflare security challenge (CAPTCHA) after you click Authorize. If prompted, complete the challenge to verify you're a human and finish the authorization. This is a standard Discord security step and is not specific to VanguardTSB.
+  </Step>
+
+  <Step title="Confirm the Bot Has Joined Your Server">
+    After successful authorization, Discord redirects you back to the VanguardTSB website. Switch to your Discord server — you should see VanguardTSB appear in your member list and, depending on your server settings, a system message in your default channel confirming the bot joined. You're now ready to configure it.
+  </Step>
+</Steps>
+
+## Required Permissions
+
+VanguardTSB needs the following Discord permissions to operate. These are requested automatically during the invite flow, but you should understand what each one is for — especially if you manage permission overrides at the channel level.
+
+| Permission | Why VanguardTSB Needs It |
+|---|---|
+| **Manage Roles** | Assigns and removes Discord roles when members verify their Roblox account or meet automation conditions. |
+| **Send Messages** | Sends verification prompts, command responses, reports, and notifications in designated channels. |
+| **Read Message History** | Reads recent messages in configured channels to support moderation and reporting features. |
+| **Embed Links** | Sends rich embed messages for verification results, leaderboards, tryout announcements, and more. |
+| **Use Application Commands** | Enables all VanguardTSB slash commands (`/verify`, `/tops`, `/report`, etc.) to appear and function in your server. |
+
+<Warning>
+  Make sure the **VanguardTSB role is positioned higher in your server's role list** than any role it needs to assign. Discord prevents bots from granting roles that are at or above their own role in the hierarchy. If VanguardTSB's role is too low, role assignment will silently fail. Drag the VanguardTSB role above your member and verification roles in **Server Settings → Roles**.
+</Warning>
+
+## After Inviting
+
+With VanguardTSB in your server, your next steps are to configure it and get your first members verified.
+
+<CardGroup cols={2}>
+  <Card title="Quick Start Guide" icon="bolt" href="/quickstart">
+    Follow the end-to-end quickstart to configure a verification channel, sign in to the dashboard, and run your first `/verify` command.
+  </Card>
+  <Card title="Server Configuration" icon="sliders" href="/dashboard/server-configuration">
+    Open your server's dashboard settings to configure roles, channels, clan options, and all other VanguardTSB features.
+  </Card>
+</CardGroup>

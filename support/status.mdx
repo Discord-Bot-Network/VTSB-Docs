@@ -1,0 +1,48 @@
+---
+title: "VanguardTSB System Status and Uptime"
+sidebarTitle: "Status"
+description: "Check the live operational status and response times for all VanguardTSB components — bot, database, helper service, and web dashboard."
+---
+
+The VanguardTSB status page gives you a real-time view of every core component that powers the bot and its web dashboard. Use this page to confirm whether a service is fully operational before troubleshooting your server, and to monitor historical uptime across the platform.
+
+## Current Status
+
+All four VanguardTSB components are currently **operational**. The table below shows the most recently recorded response times and their 24-hour availability, reflecting the live data from the external status feed.
+
+| Component | Status | Response Time | 24 h Availability |
+|---|---|---|---|
+| VanguardTSB Bot | ✅ Operational | ~359 ms | 100% |
+| VanguardTSB Database | ✅ Operational | ~10 ms | 100% |
+| VanguardTSB Helper | ✅ Operational | ~371 ms | 100% |
+| VanguardTSB Web | ✅ Operational | ~81 ms | 100% |
+
+VanguardTSB maintains a **98.65% historical uptime** across all services, reflecting the platform's commitment to reliable availability for its 156+ servers and 24,600+ users.
+
+## Live Status Page
+
+For real-time monitoring — including incident history, response-time graphs, and maintenance notices — visit the dedicated external status page:
+
+**[status.discord-bot-network.com/status/vtsb](https://status.discord-bot-network.com/status/vtsb)**
+
+This page updates continuously and is the most authoritative source for current service health.
+
+<Note>
+  The status dashboard embedded at [https://vtsb.discord-bot-network.com/status](https://vtsb.discord-bot-network.com/status) displays the same live data as the external status page above — use whichever is more convenient.
+</Note>
+
+## What to Do During Downtime
+
+If you notice that VanguardTSB is not responding or a service is degraded, follow these steps before assuming a configuration problem on your end.
+
+<Steps>
+  <Step title="Check the status page">
+    Open [status.discord-bot-network.com/status/vtsb](https://status.discord-bot-network.com/status/vtsb) and look for any component marked as **Degraded** or **Down**. An active incident means the team is already aware of the problem.
+  </Step>
+  <Step title="Wait for the team to resolve the incident">
+    Most incidents are detected and addressed quickly. Monitor the status page for updates and resolved notices. Avoid re-inviting the bot or changing server configuration while an incident is active, as this can complicate recovery.
+  </Step>
+  <Step title="Join the support server if the issue is urgent">
+    If your situation is time-sensitive — for example, a tryout or event is in progress — join the VanguardTSB support server at [discord.gg/fsNBSjCCqY](https://discord.gg/fsNBSjCCqY) and describe the problem in the appropriate channel. A staff member can provide a live update or workaround.
+  </Step>
+</Steps>

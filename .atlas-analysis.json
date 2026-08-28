@@ -1,0 +1,96 @@
+{
+  "projectType": "saas",
+  "projectName": "VanguardTSB",
+  "projectDescription": "VanguardTSB is a Discord bot for The Strongest Battlegrounds (Roblox) that provides Roblox account verification, clan management, role automation, and a web dashboard for server administrators.",
+  "theme": "almond",
+  "primaryColor": "#e02828",
+  "lightColor": "#f4f5f8",
+  "darkColor": "#d14847",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "invite-bot"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/verification",
+              "features/clan-management",
+              "features/role-automation",
+              "features/tryouts-tops",
+              "features/teamer-reports"
+            ]
+          },
+          {
+            "group": "Dashboard",
+            "pages": [
+              "dashboard/overview",
+              "dashboard/server-configuration",
+              "dashboard/account"
+            ]
+          },
+          {
+            "group": "Premium",
+            "pages": [
+              "premium/overview",
+              "premium/billing"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "support/faq",
+              "support/status",
+              "support/changelog"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Legal",
+        "groups": [
+          {
+            "group": "Policies",
+            "pages": [
+              "legal/terms",
+              "legal/privacy",
+              "legal/cookies"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Roblox account verification and Discord linking",
+    "Clan war declarations and management",
+    "Phases, Tops, and tryout automation",
+    "Role automation based on Roblox data",
+    "Teamer and alliance reporting tools",
+    "Web dashboard for server administrators",
+    "Premium subscription with per-server unlocks",
+    "Security tools with Cloudflare Turnstile integration",
+    "System status monitoring (Bot, Database, Helper, Web)",
+    "156+ servers, 24.6K+ users, 98.65% uptime"
+  ],
+  "publicApiSurface": [
+    "Roblox verification command",
+    "Clan war declaration commands",
+    "Tryout phase management commands",
+    "Tops leaderboard commands",
+    "Teamer report commands",
+    "Alliance management commands",
+    "Server configuration via web dashboard",
+    "Premium activation flow",
+    "Account linking and profile management",
+    "Status page API (status.discord-bot-network.com/status/vtsb)"
+  ]
+}

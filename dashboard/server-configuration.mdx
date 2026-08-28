@@ -1,0 +1,53 @@
+---
+title: "Configure Your Server Settings in VanguardTSB"
+sidebarTitle: "Server Config"
+description: "Use the VanguardTSB dashboard to configure verification channels, role mappings, clan settings, tryout phases, and security options for your server."
+---
+
+The server configuration panel lets administrators customize how VanguardTSB behaves in their Discord server. Rather than relying solely on bot commands, the dashboard gives you a clear, structured view of every setting — from which channel members use to verify their Roblox account, to how roles are assigned automatically after verification passes.
+
+## Accessing Server Configuration
+
+<Steps>
+  <Step title="Sign in to the dashboard">
+    Go to [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) and click **Log in** to authorize with Discord OAuth.
+  </Step>
+  <Step title="Select your server">
+    Your dashboard home lists every server where VanguardTSB is installed and you have the **Manage Server** permission. Click the server you want to configure.
+  </Step>
+  <Step title="Open the configuration panel">
+    The server configuration panel opens automatically. Navigate the sections below to adjust each area of the bot's behavior.
+  </Step>
+</Steps>
+
+## Configuration Options
+
+<AccordionGroup>
+  <Accordion title="Verification Channel">
+    Set which Discord channel members use to start the Roblox account verification flow. VanguardTSB will direct new members to this channel when they need to link their account. Choose a channel that is visible to the member role but restricted from general conversation to keep the process clean.
+  </Accordion>
+  <Accordion title="Role Mappings">
+    Define which Discord roles VanguardTSB assigns automatically once a member completes verification. You can map roles based on verified status, Roblox group membership, or other criteria supported by the bot. Add, remove, or reorder mappings to match your server's role structure.
+  </Accordion>
+  <Accordion title="Clan Settings">
+    Configure your clan's display name, set up war declarations, and manage alliance relationships from within the dashboard. These settings control how VanguardTSB represents your clan in Tops leaderboards, teamer reports, and inter-clan alliance tools.
+  </Accordion>
+  <Accordion title="Tryout Settings">
+    Specify the channel where tryout sessions are announced and configure the phases members progress through during a tryout. Phase configuration lets you define each stage of your recruitment process so VanguardTSB can automate announcements and role transitions.
+  </Accordion>
+  <Accordion title="Security Settings">
+    Enable or adjust Cloudflare Turnstile enforcement for bot-sensitive flows such as verification. Turnstile presents a browser challenge that filters automated abuse without requiring members to solve traditional CAPTCHAs. Keeping this enabled is recommended for servers that experience spam or automated join attempts.
+  </Accordion>
+</AccordionGroup>
+
+## Saving Changes
+
+Changes you make in the configuration panel take effect immediately after you save them. You do not need to restart the bot or re-invite it to your server — VanguardTSB picks up the new settings on the next relevant action.
+
+<Warning>
+  Before applying new role mappings to your entire member base, test the assignment in a staging channel with a small group of members. An incorrect mapping can bulk-assign or remove roles unexpectedly, which may require manual correction for every affected user.
+</Warning>
+
+<Info>
+  If you remove VanguardTSB from your server, all server configuration and verification data is retained for up to **7 days**. If you re-add the bot within that window, your settings are restored automatically. After 7 days the data is permanently deleted and cannot be recovered.
+</Info>
