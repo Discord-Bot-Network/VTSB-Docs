@@ -1,0 +1,57 @@
+---
+title: "Configura VanguardTSB: opciones y ajustes del servidor"
+sidebarTitle: "Configuración del servidor"
+description: "Usa el panel de VanguardTSB para configurar canales de verificación, asignaciones de roles, ajustes de clanes, fases de prueba y opciones de seguridad para tu servidor."
+---
+
+El panel de configuración del servidor permite a los administradores personalizar cómo se comporta VanguardTSB en su servidor de Discord. En lugar de depender únicamente de comandos del bot, el panel te ofrece una vista clara y estructurada de cada ajuste: desde el canal que los miembros usan para verificar su cuenta de Roblox, hasta cómo se asignan los roles automáticamente después de que la verificación se complete.
+
+## Acceder a la configuración del servidor
+
+<Steps>
+  <Step title="Iniciar sesión en el panel">
+    Ve a [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) y haz clic en **Log in** para autorizar con Discord OAuth.
+  </Step>
+  <Step title="Seleccionar tu servidor">
+    La página de inicio de tu panel lista cada servidor donde VanguardTSB está instalado y tienes el permiso **Manage Server**. Haz clic en el servidor que quieres configurar.
+  </Step>
+  <Step title="Abrir el panel de configuración">
+    El panel de configuración del servidor se abre automáticamente. Navega por las secciones a continuación para ajustar cada área del comportamiento del bot.
+  </Step>
+</Steps>
+
+## Opciones de configuración
+
+<AccordionGroup>
+  <Accordion title="Canal de verificación">
+    Define en qué canal de Discord los miembros inician el flujo de verificación de cuenta de Roblox. VanguardTSB dirigirá a los nuevos miembros a este canal cuando necesiten vincular su cuenta. Elige un canal visible para el rol de miembro pero restringido para conversación general para mantener el proceso limpio.
+  </Accordion>
+
+  <Accordion title="Asignaciones de roles">
+    Define qué roles de Discord asigna VanguardTSB automáticamente cuando un miembro completa la verificación. Puedes asignar roles según el estado verificado, la membresía en un grupo de Roblox u otros criterios compatibles con el bot. Agrega, elimina o reordena las asignaciones para que coincidan con la estructura de roles de tu servidor.
+  </Accordion>
+
+  <Accordion title="Ajustes de clan">
+    Configura el nombre visible de tu clan, configura declaraciones de guerra y gestiona relaciones de alianza desde el panel. Estos ajustes controlan cómo VanguardTSB representa a tu clan en tablas de clasificación de Tops, reportes de teamer y herramientas de alianza entre clanes.
+  </Accordion>
+
+  <Accordion title="Ajustes de prueba">
+    Especifica el canal donde se anuncian las sesiones de prueba y configura las fases por las que avanzan los miembros durante una prueba. La configuración de fases te permite definir cada etapa de tu proceso de reclutamiento para que VanguardTSB pueda automatizar anuncios y transiciones de roles.
+  </Accordion>
+
+  <Accordion title="Ajustes de seguridad">
+    Habilita o ajusta el uso de Cloudflare Turnstile para flujos sensibles del bot como la verificación. Turnstile presenta un desafío en el navegador que filtra el abuso automatizado sin obligar a los miembros a resolver CAPTCHAs tradicionales. Mantener esto habilitado se recomienda para servidores que experimenten spam o intentos de ingreso automatizados.
+  </Accordion>
+</AccordionGroup>
+
+## Guardar cambios
+
+Los cambios que realices en el panel de configuración surten efecto inmediatamente después de guardarlos. No necesitas reiniciar el bot ni volver a invitarlo a tu servidor: VanguardTSB detecta los nuevos ajustes en la siguiente acción relevante.
+
+<Warning>
+  Antes de aplicar nuevas asignaciones de roles a toda tu base de miembros, prueba la asignación en un canal de pruebas con un grupo pequeño de miembros. Una asignación incorrecta puede asignar o eliminar roles de forma masiva e inesperada, lo que puede requerir corrección manual para cada usuario afectado.
+</Warning>
+
+<Info>
+  Si eliminas a VanguardTSB de tu servidor, todos los datos de configuración y verificación del servidor se conservan por hasta **7 días**. Si vuelves a agregar al bot dentro de ese plazo, tus ajustes se restauran automáticamente. Después de 7 días los datos se eliminan permanentemente y no se pueden recuperar.
+</Info>

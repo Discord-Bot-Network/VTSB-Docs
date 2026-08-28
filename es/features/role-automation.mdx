@@ -1,0 +1,52 @@
+---
+title: "Automatiza Roles de Discord Usando Datos de Identidad Verificados de Roblox"
+sidebarTitle: "Automatización de Roles"
+description: "Asigna y gestiona roles de Discord automáticamente usando datos de identidad verificados de Roblox, manteniendo la estructura de roles de tu servidor precisa sin esfuerzo manual."
+---
+
+VanguardTSB puede asignar y remover roles de Discord automáticamente basándose en los datos de Roblox adjuntos a la cuenta verificada de un miembro. Esto elimina la necesidad de que los moderadores entreguen roles manualmente y asegura que la jerarquía de tu servidor siempre refleje información de identidad real y actualizada obtenida directamente de Roblox.
+
+## Cómo Funciona la Automatización de Roles
+
+Cuando un miembro completa el flujo de [verificación](/es/features/verification), VanguardTSB evalúa inmediatamente su perfil de Roblox vinculado contra los mapeos de roles que has configurado para tu servidor. Si sus datos coinciden con un criterio configurado, el rol correspondiente de Discord se asigna automáticamente, sin necesidad de acción del moderador.
+
+La evaluación se ejecuta en el momento de la verificación, y nuevamente cada vez que un miembro se re-verifica o tu configuración se actualiza. Esto significa que tus asignaciones de roles se mantienen actualizadas incluso cuando los datos del miembro cambian con el tiempo.
+
+## Configurar Roles
+
+<Steps>
+  <Step title="Abre el panel de control de VanguardTSB">
+    Navega a [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) e inicia sesión con la cuenta de Discord que tiene permisos de administrador en tu servidor.
+  </Step>
+  <Step title="Ve a la configuración del servidor">
+    Selecciona tu servidor de la lista de servidores gestionados y abre la sección de configuración del servidor.
+  </Step>
+  <Step title="Mapea roles de Discord a criterios de Roblox">
+    En la configuración de automatización de roles, crea mapeos que vinculen roles específicos de Discord a las condiciones de Roblox que deseas verificar. Guarda cada mapeo antes de continuar.
+  </Step>
+  <Step title="Guarda tu configuración">
+    Aplica tus cambios. VanguardTSB usará los mapeos actualizados la próxima vez que cualquier miembro se verifique o re-verifique en tu servidor.
+  </Step>
+</Steps>
+
+<Tip>
+  Para una visión general de todas las opciones de configuración disponibles, visita la página de configuración de tu servidor en el panel en [https://vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com). Las opciones avanzadas como apilamiento de roles y lógica condicional se gestionan desde allí.
+</Tip>
+
+## Jerarquía de Roles
+
+Discord impone una jerarquía de roles estricta: un bot solo puede asignar o remover roles que estén **debajo** de su propio rol más alto en la lista de roles.
+
+<Warning>
+  Asegúrate de que el rol del bot de VanguardTSB esté posicionado **encima de cada rol que necesite gestionar** en la jerarquía de roles de tu servidor. Si el rol del bot está debajo de un rol objetivo, Discord bloqueará la asignación y el miembro no recibirá ese rol después de verificarse. Ajusta el orden de los roles en **Configuración del Servidor → Roles** para corregir esto.
+</Warning>
+
+## Actualizaciones Automáticas
+
+Las asignaciones de roles no son un evento único. Los miembros pueden volver a ejecutar `/verify` en cualquier momento para activar una evaluación fresca de sus datos de Roblox contra tu configuración actual de roles. Esto es útil cuando:
+
+- Los datos de Roblox de un miembro han cambiado desde su última verificación
+- Has actualizado tus mapeos de roles y deseas que los miembros existentes reciban los nuevos roles
+- El rol de un miembro fue removido accidentalmente y necesita ser restaurado
+
+Anima a los miembros a re-verificarse después de que publiques cambios de configuración para que los nuevos mapeos surtan efecto en toda tu membresía.

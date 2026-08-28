@@ -1,0 +1,57 @@
+---
+title: "Inicio rápido de VanguardTSB: Configurado en minutos"
+sidebarTitle: "Inicio Rápido"
+description: "Agrega VanguardTSB a tu servidor, inicia sesión en el panel de control, configura la verificación y verifica a tu primer miembro en pocos pasos."
+---
+
+Esta guía te lleva de la mano para pasar de un servidor de Discord vacío a una configuración completa de VanguardTSB. Al finalizar, tendrás el bot instalado, tu cuenta del panel de control conectada, un canal de verificación listo y un camino claro para explorar el resto de las funciones de VanguardTSB. Todo el proceso toma menos de diez minutos.
+
+## Pasos de configuración
+
+<Steps>
+  <Step title="Invita el bot a tu servidor">
+    Ve a [vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) y haz clic en el botón **Add to Server**. Discord abrirá una pantalla de autorización: selecciona el servidor al que quieres agregar VanguardTSB desde el menú desplegable. Debes tener el permiso **Manage Server** (o ser el propietario del servidor) para agregar bots.
+
+    <Info>
+      Solo aparecerán en el menú desplegable de autorización los servidores donde tengas permisos de administrador o Manage Server.
+    </Info>
+  </Step>
+  <Step title="Concede los permisos requeridos">
+    En la pantalla de autorización de Discord, revisa los permisos que VanguardTSB está solicitando. Mantén habilitados todos los permisos listados: el bot los necesita para asignar roles, enviar mensajes y responder correctamente a los comandos de barra. Haz clic en **Authorize** para confirmar y completar la invitación del bot.
+  </Step>
+  <Step title="Inicia sesión en el panel de control">
+    Ve a [vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) y haz clic en **Log in with Discord**. Pasarás por un flujo estándar de OAuth de Discord. Una vez autenticado, tu cuenta y cualquier servidor elegible donde esté instalado VanguardTSB aparecerán en tu panel de control.
+  </Step>
+  <Step title="Configura un canal de verificación">
+    En el panel de control, abre la configuración de tu servidor y designa un canal como tu canal de verificación. Aquí es donde los miembros ejecutarán el comando `/verify` para vincular sus cuentas de Roblox. Elige un canal al que los nuevos miembros puedan acceder, como un canal `#verify` o `#get-roles`, y asegúrate de que VanguardTSB tenga permiso para enviar mensajes e incrustaciones allí.
+  </Step>
+  <Step title="Verifícate como miembro">
+    Pide a un miembro (o pruébalo tú mismo) que vaya al canal de verificación y ejecute `/verify`. El bot responderá con un enlace de verificación. Al hacer clic, se abre el panel de control, donde el usuario completa un desafío de seguridad de **Cloudflare Turnstile** e ingresa su nombre de usuario de Roblox para vincular su cuenta. Una vez completado, el bot confirma el enlace y asigna automáticamente cualquier rol configurado.
+  </Step>
+</Steps>
+
+<Tip>
+  Desbloquea funciones avanzadas, incluyendo automatización de roles ampliada, herramientas premium para clanes y soporte prioritario, actualizando a **VanguardTSB Premium** por \$3 USD/mes por servidor. Visita la [descripción general de Premium](/es/premium/overview) para saber más.
+</Tip>
+
+## Qué hacer a continuación
+
+Con el bot instalado y la verificación funcionando, explora el resto de las funciones de VanguardTSB para sacar el máximo provecho de tu servidor.
+
+<CardGroup cols={2}>
+  <Card title="Verificación" icon="shield-check" href="/es/features/verification">
+    Profundiza en la configuración de verificación, asignaciones de roles y cómo manejar la reverificación o la desvinculación de cuentas.
+  </Card>
+
+  <Card title="Gestión de Clanes" icon="flag" href="/es/features/clan-management">
+    Configura roles de clan, declara guerras, gestiona alianzas y ejecuta tryouts para tu comunidad.
+  </Card>
+
+  <Card title="Panel de Control Web" icon="gauge" href="/es/dashboard/overview">
+    Explora cada opción de configuración disponible para administradores de servidor desde el panel de control web de VanguardTSB.
+  </Card>
+
+  <Card title="Premium" icon="star" href="/es/premium/overview">
+    Conoce las funciones Premium y cómo suscribirte para tu servidor.
+  </Card>
+</CardGroup>

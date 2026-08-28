@@ -4,7 +4,7 @@
   "theme": "almond",
   "logo": {
     "light": "https://media.brand.dev/174679c5-e222-48e9-9d92-dba9ddd22355.webp",
-    "dark": "https://media.brand.dev/174679c5-e222-48e9-9d92-dba9ddd22355.webp"
+    "dark": "/images/vanguard-mark-dark.webp"
   },
   "favicon": "https://media.brand.dev/39abffef-0116-43fc-8753-c8d9342f8ab8.webp",
   "colors": {
@@ -33,66 +33,154 @@
     }
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Documentation",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Get Started",
-            "pages": [
-              "introduction",
-              "quickstart",
-              "invite-bot"
+            "tab": "Documentation",
+            "groups": [
+              {
+                "group": "Get Started",
+                "pages": [
+                  "introduction",
+                  "quickstart",
+                  "invite-bot"
+                ]
+              },
+              {
+                "group": "Features",
+                "pages": [
+                  "features/verification",
+                  "features/clan-management",
+                  "features/role-automation",
+                  "features/tryouts-tops",
+                  "features/teamer-reports",
+                  "features/commands"
+                ]
+              },
+              {
+                "group": "Dashboard",
+                "pages": [
+                  "dashboard/overview",
+                  "dashboard/server-configuration",
+                  "dashboard/account"
+                ]
+              },
+              {
+                "group": "Premium",
+                "pages": [
+                  "premium/overview",
+                  "premium/billing"
+                ]
+              },
+              {
+                "group": "Support",
+                "pages": [
+                  "support/faq",
+                  "support/status",
+                  "support/changelog"
+                ]
+              }
             ]
           },
           {
-            "group": "Features",
-            "pages": [
-              "features/verification",
-              "features/clan-management",
-              "features/role-automation",
-              "features/tryouts-tops",
-              "features/teamer-reports"
-            ]
-          },
-          {
-            "group": "Dashboard",
-            "pages": [
-              "dashboard/overview",
-              "dashboard/server-configuration",
-              "dashboard/account"
-            ]
-          },
-          {
-            "group": "Premium",
-            "pages": [
-              "premium/overview",
-              "premium/billing"
-            ]
-          },
-          {
-            "group": "Support",
-            "pages": [
-              "support/faq",
-              "support/status",
-              "support/changelog"
+            "tab": "Legal",
+            "groups": [
+              {
+                "group": "Policies",
+                "pages": [
+                  "legal/terms",
+                  "legal/privacy",
+                  "legal/cookies"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "Legal",
-        "groups": [
+        "language": "es",
+        "tabs": [
           {
-            "group": "Policies",
-            "pages": [
-              "legal/terms",
-              "legal/privacy",
-              "legal/cookies"
+            "tab": "Documentación",
+            "groups": [
+              {
+                "group": "Primeros Pasos",
+                "pages": [
+                  "es/introduction",
+                  "es/quickstart",
+                  "es/invite-bot"
+                ]
+              },
+              {
+                "group": "Funciones",
+                "pages": [
+                  "es/features/verification",
+                  "es/features/clan-management",
+                  "es/features/role-automation",
+                  "es/features/tryouts-tops",
+                  "es/features/teamer-reports",
+                  "es/features/commands"
+                ]
+              },
+              {
+                "group": "Panel",
+                "pages": [
+                  "es/dashboard/overview",
+                  "es/dashboard/server-configuration",
+                  "es/dashboard/account"
+                ]
+              },
+              {
+                "group": "Premium",
+                "pages": [
+                  "es/premium/overview",
+                  "es/premium/billing"
+                ]
+              },
+              {
+                "group": "Soporte",
+                "pages": [
+                  "es/support/faq",
+                  "es/support/status",
+                  "es/support/changelog"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Legal",
+            "groups": [
+              {
+                "group": "Políticas",
+                "pages": [
+                  "es/legal/terms",
+                  "es/legal/privacy",
+                  "es/legal/cookies"
+                ]
+              }
             ]
           }
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/es",
+      "destination": "/es/introduction",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/introduction",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/introduction",
+      "permanent": false
+    }
+  ]
 }

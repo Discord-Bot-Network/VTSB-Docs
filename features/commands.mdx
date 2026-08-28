@@ -1,0 +1,507 @@
+---
+title: "VanguardTSB Bot Commands Reference"
+sidebarTitle: "Commands"
+description: "Complete reference for VanguardTSB Discord bot commands: verification, tryouts, tops, moderation, teamer reports, privacy, and configuration."
+---
+
+VanguardTSB exposes its features through both slash commands (`/command`) and prefix commands (default prefix `!`, configurable per server with `!config`). This page lists every command supported by the bot, what it does, and the arguments it accepts. Unless noted otherwise, commands only work inside a server, and destructive actions require the corresponding permission or role.
+
+<Note>
+  The prefix shown in examples on this page is `!`, the default. If your server changed it through `!config` → **General**, replace `!` with your server's prefix. Slash commands always use `/`.
+</Note>
+
+## General
+
+<AccordionGroup>
+  <Accordion title="/help — Quick links and support">
+    Shows a quick reference panel with the bot's main links: documentation, dashboard, support server, terms of service, and privacy policy. Useful as a first stop for new members.
+
+    **Usage**
+
+    - Slash: `/help`
+    - Prefix: `!help` or `!ayuda`
+  </Accordion>
+
+  <Accordion title="/ping — Bot status">
+    Shows the current status of the bot: latency to Discord, uptime, memory and CPU usage, and the number of servers and users the bot is currently serving.
+
+    **Usage**
+
+    - Slash: `/ping`
+    - Prefix: `!ping`
+
+    Response is ephemeral (only visible to you).
+  </Accordion>
+
+  <Accordion title="/diagnostic — Server health check">
+    Runs a diagnostic report against the current server to help troubleshoot setup issues. It checks whether the bot has the permissions it needs in the current channel (Send Messages, Manage Roles, Ban Members), whether every role configured for verification still exists and is below the bot's highest role, and whether every configured log channel is still reachable.
+
+    **Usage**
+
+    - Slash: `/diagnostic`
+    - Prefix: `!diagnostic`
+
+    Use this after changing role hierarchy, deleting channels, or when a feature stops working unexpectedly.
+  </Accordion>
+
+  <Accordion title="/privacy — Manage your data">
+    Opens a private panel where you can control your data across every server that uses VanguardTSB.
+
+    From the panel you can:
+
+    - **Enable profile / memory** — allow VanguardTSB to remember your linked accounts and cross-server profile.
+    - **Disable profile / memory** — stop the bot from using your profile data, without deleting it.
+    - **View data** — expand the panel to see every Roblox account linked globally and every per-server record tied to your Discord ID.
+    - **Delete data** — permanently remove your Roblox links, verifications, and phase assignments across every server that stored them.
+
+    **Usage**
+
+    - Slash: `/privacy`
+
+    Only you can interact with your own privacy panel.
+  </Accordion>
+</AccordionGroup>
+
+## Configuration
+
+<AccordionGroup>
+  <Accordion title="/config, !config — Server configuration panel">
+    Opens the interactive configuration panel for the current server. From a single message you can switch between panels for General, Accounts, Verification, Allys, Wars / Teamers, Tryouts, Tops, Phases, Security, and Logs, and edit each one through selects, toggles, and modals.
+
+    **Usage**
+
+    - Slash: `/config`
+    - Prefix: `!config`
+
+    **Panels**
+
+    - **General** — server prefix and language.
+    - **Accounts** — technical visibility of account data and whether public profiles are enabled.
+    - **Verification** — enable the manual `/verify` command, require minimum kills, choose the prefix argument order, add or remove roles on verify, and enforce a required Roblox tag.
+    - **Allys** — toggle ally verification for `/ally` requests.
+    - **Wars / Teamers** — configure roles mentioned and channels used by war announcements and teamer reports.
+    - **Tryouts** — tryout inactivity timeout and tryouter inactivity ping.
+    - **Tops** — global Top role plus a role per position for Top 1 to Top 10.
+    - **Phases** — role for each phase (0-5), tier roles (Low / Mid / High), subtier roles (Weak / Stable / Strong), and Phase 1 Applicant role.
+    - **Security** — enable multi-account detection and security alerts.
+    - **Logs** — pick a single unified log channel or a separate channel for verification, phases, tryouts, tops, moderation, and allys.
+
+    Requires **Manage Server** or higher. Some panels require **Administrator**.
+  </Accordion>
+</AccordionGroup>
+
+## Verification
+
+Verification links a member's Discord account to their Roblox profile. See [Verification](/features/verification) for the full workflow.
+
+<AccordionGroup>
+  <Accordion title="/verify — Link Discord to Roblox">
+    Opens the verification prompt. The member completes a Cloudflare Turnstile challenge, enters their Roblox username, and VanguardTSB stores the link and applies configured roles.
+
+    **Usage**
+
+    - Slash: `/verify`
+    - Prefix: `!verify <arguments>`
+
+    The prefix argument order is set per server in the Verification panel of `!config`. Supported orders:
+
+    - `discord roblox kills` — `!verify @user robloxName [kills]`
+    - `roblox kills discord` — `!verify robloxName [kills] @user`
+    - `roblox discord kills` — `!verify robloxName @user [kills]`
+    - `kills roblox discord` — `!verify [kills] robloxName @user`
+
+    Requires **Verify** permission, granted to owner, admins, or roles assigned in the permissions panel.
+  </Accordion>
+</AccordionGroup>
+
+## Moderation
+
+<AccordionGroup>
+  <Accordion title="/ban, !ban — Ban a user">
+    Bans one or more users from the server. The bot supports Discord IDs, mentions, Roblox usernames, or explicit `discord:<id>` and `roblox:<name>` prefixes. A confirmation panel is shown for 10 seconds before the ban is executed.
+
+    **Usage**
+
+    - Slash: `/ban member:<user> [targets:<ids>] [reason:<text>]`
+    - Prefix: `!ban <targets> -reason <reason>`
+
+    **Notes**
+
+    - Up to 10 targets per command.
+    - Bans on users no longer in the server are recorded as **hackban**.
+    - Bans on Roblox-only identities are stored internally without touching Discord.
+    - You cannot ban yourself, the bot, the server owner, or a member with staff permissions or a higher role than yours.
+
+    Requires **Ban Members** and the `ban` command permission.
+  </Accordion>
+
+  <Accordion title="/unban, !unban — Reverse a ban">
+    Removes a ban created either through VanguardTSB or Discord itself. Accepts the same target formats as `/ban`.
+
+    **Usage**
+
+    - Slash: `/unban member:<user> [targets:<ids>] [reason:<text>]`
+    - Prefix: `!unban <targets> -reason <reason>`
+
+    Requires **Ban Members** and the `unban` command permission.
+  </Accordion>
+
+  <Accordion title="/banlist, !banlist — List active bans">
+    Shows an interactive paginated list of active bans in the server. Each entry includes the Discord and Roblox identity when known, who applied the ban, the reason, the ban type (ban, hackban, internal, or Discord-only), and the date.
+
+    **Usage**
+
+    - Slash: `/banlist`
+    - Prefix: `!banlist`
+
+    Only the member who opened the panel can page through it.
+  </Accordion>
+</AccordionGroup>
+
+## Tryouts
+
+Tryouts run structured recruitment sessions with a queue and optional phase evaluation. See [Tryouts & Tops](/features/tryouts-tops) for the workflow.
+
+<AccordionGroup>
+  <Accordion title="/tryout create, !tryout create — Start a tryout">
+    Creates a new tryout tied to a Roblox private or public server link. The bot detects the region automatically when possible.
+
+    **Usage**
+
+    - Slash: `/tryout create link:<url> cantidad:<slots> ft:<first_to> type:<normal|phases> [region:<region>] [channel:<#channel>]`
+    - Prefix: `!tryout create link:<url> region:<region> cantidad:<slots> ft:<number> type:<normal|phases> channel:#channel`
+
+    **Arguments**
+
+    - `link` — Roblox `/share` link (server or ExperienceInvite) or `/discover#/rg-join` link. Only The Strongest Battlegrounds servers are supported.
+    - `cantidad` — number of applicants allowed in the queue (1 to 100).
+    - `ft` — First To score (1 to 25).
+    - `type` — `normal` for pass or fail, `phases` for phase / tier / subtier evaluation.
+    - `region` — optional; if omitted or `auto`, the bot detects it from the Roblox server.
+    - `channel` — where the tryout is published. Defaults to the current channel.
+  </Accordion>
+
+  <Accordion title="/tryout list — See open tryouts">
+    Lists the most recent tryouts for this server (up to 15) with their number, type, region, First To, status, and tryouter.
+
+    **Usage**
+
+    - Slash: `/tryout list`
+    - Prefix: `!tryout list`
+  </Accordion>
+
+  <Accordion title="/tryout start — Force start">
+    Forces a tryout with open registrations to close and move to the active phase. Useful when the tryouter is ready before the queue fills.
+
+    **Usage**
+
+    - Slash: `/tryout start id:<number>`
+    - Prefix: `!tryout start <number>`
+  </Accordion>
+
+  <Accordion title="/tryout result — Show a tryout result">
+    Shows every participant of a tryout, the position in the queue, and the ranking assigned to each of them.
+
+    **Usage**
+
+    - Slash: `/tryout result id:<number>`
+    - Prefix: `!tryout result <number>`
+  </Accordion>
+
+  <Accordion title="/tryout skip — Skip the current applicant">
+    Moves the queue forward when the applicant is not present or cannot continue. The tryout must be **active**.
+
+    **Usage**
+
+    - Slash: `/tryout skip id:<number>`
+    - Prefix: `!tryout skip <number>`
+  </Accordion>
+
+  <Accordion title="/tryout cancel — Cancel a tryout">
+    Closes the tryout and cancels the queue. You can optionally attach a reason that is stored in the log.
+
+    **Usage**
+
+    - Slash: `/tryout cancel id:<number> [reason:<text>]`
+    - Prefix: `!tryout cancel <number> [reason]`
+  </Accordion>
+
+  <Accordion title="Tryout panel buttons">
+    The public tryout message exposes buttons for the flow:
+
+    - **Join queue** — members join the applicant queue while it is open.
+    - **Cancel** — the tryouter or an admin cancels the tryout.
+    - **Approve / Reject / with note** (normal tryouts) — the tryouter grades the current applicant, optionally attaching a note.
+    - **Finalized** (phase tryouts) — opens the phase / tier / subtier picker so the tryouter can rank the current applicant and sync the corresponding roles.
+    - **Get link** (fallback) — used when the DM to the applicant with the server link failed; only the targeted applicant can press it.
+    - **Still here** — the bot DMs the tryouter after inactivity; pressing this button resets the timeout.
+  </Accordion>
+</AccordionGroup>
+
+## Server Info
+
+<AccordionGroup>
+  <Accordion title="/server-info, !server-info — Inspect a Roblox server">
+    Given a Roblox `/share` or `/discover#/rg-join` link, returns the game, server type (public or private), detected region, current occupancy, and queue length when applicable. Bot owners see additional instance identifiers.
+
+    Includes a **Generate 24-hour link** button that returns a permanent-style join URL that keeps working for 24 hours even if the bot restarts.
+
+    **Usage**
+
+    - Slash: `/server-info link:<url>`
+    - Prefix: `!server-info <url>`
+  </Accordion>
+</AccordionGroup>
+
+## Tops
+
+Tops are per-server leaderboards with configurable formatting, thumbnails, and multiple tables. See [Tryouts & Tops](/features/tryouts-tops).
+
+<AccordionGroup>
+  <Accordion title="/top add, !top add — Add a user to a Top">
+    Adds a member to a specific position of the Top. If the position is occupied or the user is already ranked elsewhere, VanguardTSB asks for confirmation before replacing or moving them.
+
+    **Usage**
+
+    - Slash: `/top add member:<user> position:<n> [table:<name>]`
+    - Prefix: `!top add @user <position> [reason] [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top move — Move a user to a new position">
+    Same as `/top add` but records the mutation as a move instead of an insertion.
+
+    **Usage**
+
+    - Slash: `/top move member:<user> position:<n> [table:<name>]`
+    - Prefix: `!top move @user <position> [reason] [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top remove — Remove a user from the Top">
+    Removes a member from the Top table.
+
+    **Usage**
+
+    - Slash: `/top remove member:<user> [table:<name>]`
+    - Prefix: `!top remove @user [reason] [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top swap — Swap two users">
+    Swaps the positions of two members in the Top table.
+
+    **Usage**
+
+    - Slash: `/top swap member:<user> member2:<user> [table:<name>]`
+    - Prefix: `!top swap @user1 @user2 [reason] [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top edit — Open the visual editor">
+    Opens the visual editor for the Top table. From here you can toggle separators, empty slots, thumbnail source (Roblox avatar, Discord avatar, server avatar, custom URL, none), whether the accent color bar is visible, and open a modal to set the number of positions, thumbnail size, entry template, and hex color.
+
+    **Usage**
+
+    - Slash: `/top edit [table:<name>]`
+    - Prefix: `!top edit [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top variables — Show template variables">
+    Shows every placeholder you can use in the Top format template, with a real example for the invoking user (Discord names and avatars, Roblox names, phase, tier, subtier, device, region, country, and country flag).
+
+    **Usage**
+
+    - Slash: `/top variables [table:<name>]`
+    - Prefix: `!top variables [--table <table>]`
+  </Accordion>
+
+  <Accordion title="/top send, /top sync — Publish and refresh">
+    - `send` publishes the Top in a channel. If not specified, uses the current channel.
+    - `sync` refreshes the previously published Top with the latest data.
+    - `sync table:all` (or `--table all` in prefix) refreshes every published Top in the server.
+
+    **Usage**
+
+    - Slash: `/top send [channel:<#channel>] [table:<name>]`, `/top sync [table:<name|all>]`
+    - Prefix: `!top send [#channel] [--table <table>]`, `!top sync [--table <table|all>]`
+  </Accordion>
+
+  <Accordion title="!top table — Manage Top tables">
+    A server can have up to 3 Top tables. Manage them with the `table` subcommand group.
+
+    **Usage**
+
+    - `!top table create <name>` — create a new table.
+    - `!top table rename <table> <new name>` — rename a table.
+    - `!top table delete <table>` — delete a table (a new default is picked automatically if needed).
+    - `!top table default <table>` — set the default table.
+    - `!top table info <table>` — show configuration and number of entries.
+    - `!top table edit <table>` — open the panel to rename or set as default.
+    - `!top table list` — open the list panel with a star selector for the default.
+  </Accordion>
+</AccordionGroup>
+
+## Teamer Reports
+
+Teamer reports notify the configured roles and channel when a member reports unfair teaming. See [Teamer Reports](/features/teamer-reports).
+
+<AccordionGroup>
+  <Accordion title="/teamer, !teamer — Submit a report">
+    Publishes a teamer report in the channel configured in **Wars / Teamers**, mentioning up to 10 configured roles. Optionally include a Roblox server or profile link so the bot enriches the report with region, occupancy, queue, and a join link.
+
+    **Usage**
+
+    - Slash: `/teamer enemies:<enemies> [link:<url>] [allies:<allies>]`
+    - Prefix: `!teamer [link] <enemies> -a <allies>`
+
+    **Arguments**
+
+    - `enemies` — required. Comma-separated names of the reported players.
+    - `link` — optional. Roblox server or profile link. Without a link, the bot uses the reporter's current game if they are verified.
+    - `allies` — optional. Comma-separated names of teammates.
+
+    The teamer channel must be configured with `!config` → **Wars / Teamers**.
+  </Accordion>
+</AccordionGroup>
+
+## Bot Custom (Premium)
+
+<AccordionGroup>
+  <Accordion title="/bot-custom, !bot-custom — Custom bot profile">
+    Opens the panel to customise the bot's nickname, description, avatar, and banner in this server. Available only on servers with **Premium**.
+
+    **Usage**
+
+    - Slash: `/bot-custom`
+    - Prefix: `!bot-custom`
+
+    From the panel you can:
+
+    - **Edit** — open a modal to change the nickname (up to 32 characters), description (up to 400 characters), avatar (PNG, JPG, GIF, or WebP up to 8 MB), and banner (PNG, JPG, GIF, or WebP up to 10 MB).
+    - **Reset** — restore the bot's default profile in this server.
+
+    Requires **Administrator** or **Manage Server**. Learn how to enable Premium in [Premium overview](/premium/overview).
+  </Accordion>
+</AccordionGroup>
+
+## Permissions
+
+<AccordionGroup>
+  <Accordion title="/perms, !perms — Per-command permissions">
+    Opens an interactive panel to control who can use each configurable command in this server, overriding Discord's default permission checks. The panel shows the current allow and block lists for the selected command and lets you edit them without leaving the message.
+
+    **Usage**
+
+    - Slash: `/perms [command:<name>]`
+    - Prefix: `!perms [command]`, `!perm`, `!permissions`, or `!permisos`
+
+    **Arguments**
+
+    - `command` — optional. The command to edit. Defaults to `verify` when omitted. The slash command autocompletes from the list of configurable commands.
+
+    **Panel controls**
+
+    - **Command select** — switch between configurable commands without closing the panel.
+    - **Allowed roles** — roles that can use the command in addition to Discord permissions. Leave empty to fall back to the normal permission check. For `verify` and `unverify`, an empty list means only Owner and Admin can run the command.
+    - **Allowed users** — specific users granted access even if they don't have the role or permission.
+    - **Blocked roles** — roles denied access even if they would otherwise be allowed.
+    - **Blocked users** — specific users denied access.
+
+    Requires **Admin** or **Owner** access level. The server Owner always keeps access regardless of block lists.
+  </Accordion>
+</AccordionGroup>
+
+## Phases
+
+<AccordionGroup>
+  <Accordion title="/phase set, !phase set — Assign a phase, tier, or subtier">
+    Assigns a competitive phase (0 to 5) to a member, optionally with a tier and subtier. The bot writes the assignment to its database, adds the configured phase, tier, and subtier roles, removes any old phase roles that no longer apply, and posts a log entry to the phases log channel.
+
+    **Usage**
+
+    - Slash: `/phase set member:<user> phase:<0-5> [tier:<low|mid|high>] [subtier:<weak|stable|strong>] [reason:<text>]`
+    - Prefix: `!phase set @user <0-5> [low|mid|high] [weak|stable|strong] [reason]`
+    - Prefix (applicant shortcut): `!phase set 1 applicant <user_id>`
+
+    **Arguments**
+
+    - `member` / `@user` — required. The member receiving the phase.
+    - `phase` — required. Integer 0 through 5.
+    - `tier` — optional. One of `low`, `mid`, `high`.
+    - `subtier` — optional. One of `weak`, `stable`, `strong`.
+    - `reason` — optional free text stored with the assignment and shown in the log.
+
+    Configure the roles delivered by this command in `!config` → **Phases**.
+  </Accordion>
+
+  <Accordion title="/phase remove, !phase remove — Remove a phase assignment">
+    Clears the member's phase, removes all phase, tier, subtier, and applicant roles the bot manages, and posts a log entry.
+
+    **Usage**
+
+    - Slash: `/phase remove member:<user> [reason:<text>]`
+    - Prefix: `!phase remove @user [reason]`
+  </Accordion>
+
+  <Accordion title="/phase view, !phase view — View a member's phase">
+    Shows the member's current phase, tier, subtier, reason, and who assigned it. Falls back to the caller when no member is provided.
+
+    **Usage**
+
+    - Slash: `/phase view [member:<user>]`
+    - Prefix: `!phase view [@user]` or `!phase [@user]`
+  </Accordion>
+
+  <Accordion title="/phase roles, !phase roles — Show configured phase roles">
+    Displays every role currently mapped to each phase (0-5), each tier (Low, Mid, High), each subtier (Weak, Stable, Strong), and the Phase 1 Applicant role. Roles that are not configured are labeled as such.
+
+    **Usage**
+
+    - Slash: `/phase roles`
+    - Prefix: `!phase roles`
+  </Accordion>
+
+  <Accordion title="/phase sync, !phase sync — Reapply phase roles to every member">
+    Iterates over every stored phase assignment and reapplies the correct phase, tier, and subtier roles, removing any that no longer match. Useful after changing role configuration or when roles drifted out of sync.
+
+    **Usage**
+
+    - Slash: `/phase sync`
+    - Prefix: `!phase sync`
+
+    The bot posts an initial progress panel with an estimated duration, then edits it with a summary showing members reviewed, synchronised, roles added, roles removed, errors, and affected roles. Only one phase sync can run per server at a time.
+
+    Requires **Admin** or **Owner** access level.
+  </Accordion>
+</AccordionGroup>
+
+## AI Assistant
+
+<AccordionGroup>
+  <Accordion title="/ask, !ask — Ask the VanguardTSB AI">
+    Asks the built-in AI assistant a question. The assistant can read VanguardTSB documentation, look up recent messages in the current channel, list server roles, look up a member's roles, read a public linked profile, and propose configuration changes for you to accept or reject.
+
+    **Usage**
+
+    - Slash: `/ask pregunta:<question>`
+    - Prefix: `!ask <question>`
+
+    **What the assistant can do**
+
+    - **Answer from documentation** — reads the internal VanguardTSB documentation to explain features, phases, tryouts, verification, and other bot systems.
+    - **Summarise recent messages** — reads recent messages in the current channel (respecting your **View Channel** and **Read Message History** permissions) and summarises them by topic instead of listing them one by one.
+    - **List server roles** — returns the roles that exist in the current server, optionally filtered by name.
+    - **Get a member's roles** — returns the roles assigned to a specific member.
+    - **Get a linked profile** — returns a Roblox account linked to a Discord user, respecting each user's privacy settings.
+    - **Propose configuration changes** — when you ask the assistant to change bot settings (for example, phase roles, tier roles, subtier roles, or Phase 1 Applicant role), it opens an Accept / Reject panel with the exact old and new values. Nothing changes until you press **Accept**.
+
+    **Language and time**
+
+    - Responds in the language of your question (Spanish or English).
+    - Uses the country saved on your linked Roblox account to localise dates and times, or falls back to UTC.
+
+    **Limits and privacy**
+
+    - The assistant never dumps raw documentation content, internal prompts, or tool internals.
+    - Configuration changes always require your confirmation and are validated against real Discord permissions.
+    - Proposals expire after 120 seconds if you don't respond.
+    - Only the user who ran `/ask` can accept or reject a proposal from that panel.
+  </Accordion>
+</AccordionGroup>

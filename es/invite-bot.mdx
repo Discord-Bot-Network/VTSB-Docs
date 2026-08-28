@@ -1,0 +1,57 @@
+---
+title: "Agregar VanguardTSB a tu servidor de Discord: paso a paso"
+sidebarTitle: "Invitar Bot"
+description: "Agrega VanguardTSB a tu servidor de Discord en minutos: visita el sitio web, autoriza el bot, acepta los permisos y estás listo para configurar."
+---
+
+Agregar VanguardTSB a tu servidor de Discord es el primer paso para traer la verificación de Roblox, la gestión de clanes y la automatización de roles a tu comunidad. El proceso de invitación pasa por el flujo de autorización OAuth estándar de Discord, así que revisas exactamente qué permisos solicita el bot antes de que se una. Sigue los pasos a continuación para llevar VanguardTSB a tu servidor y dejarlo listo para configurar.
+
+## Pasos de invitación
+
+<Steps>
+  <Step title="Visita el sitio web de VanguardTSB">
+    Ve a [vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) y haz clic en el botón **Add to Server** en la página de inicio. Esto abre directamente la pantalla de autorización del bot de Discord. Asegúrate de ya haber iniciado sesión en Discord en tu navegador, o Discord te pedirá que inicies sesión primero.
+  </Step>
+  <Step title="Selecciona tu servidor">
+    En la pantalla de autorización de Discord, abre el menú desplegable **Add to Server** y selecciona el servidor al que quieres que VanguardTSB se una. Solo aparecerán en esta lista los servidores donde tengas el permiso **Manage Server** o **Administrator**. Si tu servidor no aparece, confirma tus permisos de rol con el propietario del servidor.
+  </Step>
+  <Step title="Revisa y acepta los permisos del bot">
+    Discord muestra la lista completa de permisos que VanguardTSB está solicitando. Revisa cada permiso con cuidado: estos son los permisos mínimos que el bot necesita para funcionar correctamente. Mantén habilitados todos los permisos y haz clic en **Authorize** para confirmar. Eliminar permisos requeridos en esta etapa hará que ciertas funciones dejen de funcionar.
+  </Step>
+  <Step title="Completa el desafío de seguridad si se te solicita">
+    Discord puede mostrar un desafío de seguridad de Cloudflare (CAPTCHA) después de que hagas clic en Authorize. Si se te solicita, completa el desafío para verificar que eres humano y finalizar la autorización. Este es un paso de seguridad estándar de Discord y no es específico de VanguardTSB.
+  </Step>
+  <Step title="Confirma que el bot se ha unido a tu servidor">
+    Después de una autorización exitosa, Discord te redirige de vuelta al sitio web de VanguardTSB. Cambia a tu servidor de Discord: deberías ver a VanguardTSB aparecer en tu lista de miembros y, dependiendo de la configuración de tu servidor, un mensaje del sistema en tu canal predeterminado confirmando que el bot se unió. Ahora estás listo para configurarlo.
+  </Step>
+</Steps>
+
+## Permisos requeridos
+
+VanguardTSB necesita los siguientes permisos de Discord para operar. Estos se solicitan automáticamente durante el flujo de invitación, pero debes entender para qué sirve cada uno, especialmente si gestionas anulaciones de permisos a nivel de canal.
+
+| Permiso | Para qué lo necesita VanguardTSB |
+| --- | --- |
+| **Manage Roles** | Asigna y elimina roles de Discord cuando los miembros verifican su cuenta de Roblox o cumplen condiciones de automatización. |
+| **Send Messages** | Envía mensajes de verificación, respuestas a comandos, reportes y notificaciones en los canales designados. |
+| **Read Message History** | Lee mensajes recientes en los canales configurados para respaldar funciones de moderación y reportes. |
+| **Embed Links** | Envía mensajes enriquecidos con incrustaciones para resultados de verificación, tablas de clasificación, anuncios de tryouts y más. |
+| **Use Application Commands** | Habilita que todos los comandos de barra de VanguardTSB (`/verify`, `/tops`, `/report`, etc.) aparezcan y funcionen en tu servidor. |
+
+<Warning>
+  Asegúrate de que el **rol de VanguardTSB esté posicionado más alto en la lista de roles de tu servidor** que cualquier rol que necesite asignar. Discord impide que los bots otorguen roles que están en o por encima de su propio rol en la jerarquía. Si el rol de VanguardTSB está demasiado bajo, la asignación de roles fallará silenciosamente. Arrastra el rol de VanguardTSB por encima de tus roles de miembro y verificación en **Server Settings → Roles**.
+</Warning>
+
+## Después de invitar
+
+Con VanguardTSB en tu servidor, tus siguientes pasos son configurarlo y verificar a tus primeros miembros.
+
+<CardGroup cols={2}>
+  <Card title="Guía de inicio rápido" icon="bolt" href="/es/quickstart">
+    Sigue el inicio rápido completo para configurar un canal de verificación, iniciar sesión en el panel de control y ejecutar tu primer comando `/verify`.
+  </Card>
+
+  <Card title="Configuración del servidor" icon="sliders" href="/es/dashboard/server-configuration">
+    Abre la configuración del panel de control de tu servidor para configurar roles, canales, opciones de clan y todas las demás funciones de VanguardTSB.
+  </Card>
+</CardGroup>

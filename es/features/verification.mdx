@@ -1,0 +1,64 @@
+---
+title: "Verificación de Cuenta de Roblox para Servidores de Discord de TSB"
+sidebarTitle: "Verificación"
+description: "Vincula tu cuenta de Discord a tu perfil de Roblox para que VanguardTSB asigne roles, rastree estadísticas y controle el acceso a funciones en tu servidor de TSB."
+---
+
+La verificación es la base de VanguardTSB. Al vincular la cuenta de Discord de un miembro a su cuenta de Roblox, tu servidor puede exigir verificaciones de identidad, asignar roles automáticamente y asegurar que cada participante en tryouts, tablas de clasificación de Tops y guerras de clanes sea quien dice ser. Sin verificación, la mayoría de las funciones de VanguardTSB permanecen no disponibles para ese miembro.
+
+## Cómo Funciona la Verificación
+
+<Steps>
+  <Step title="Ejecuta /verify">
+    El miembro ejecuta el comando de barra `/verify` en el canal de verificación designado de tu servidor. VanguardTSB responde con un mensaje de verificación.
+  </Step>
+  <Step title="Completa el desafío de Cloudflare Turnstile">
+    Aparece un desafío de seguridad de Cloudflare Turnstile dentro del mensaje. El miembro debe completar este desafío interactivo antes de continuar.
+  </Step>
+  <Step title="Ingresa un nombre de usuario de Roblox">
+    Después de superar el desafío de seguridad, el miembro ingresa su nombre de usuario de Roblox en el campo proporcionado. VanguardTSB busca la cuenta de Roblox correspondiente.
+  </Step>
+  <Step title="Confirmación y asignación de roles">
+    VanguardTSB confirma el vínculo y aplica inmediatamente cualquier rol de Discord que tu servidor haya configurado para miembros verificados. El miembro ahora está verificado y listo para usar todas las funciones del bot.
+  </Step>
+</Steps>
+
+<Note>
+  Cloudflare Turnstile es un desafío que prioriza la invisibilidad y distingue a usuarios reales de scripts automatizados. Evita que bots y spammers creen cuentas verificadas falsas en masa en tu servidor.
+</Note>
+
+## Qué Se Vincula
+
+Cuando un miembro se verifica exitosamente, VanguardTSB almacena de forma segura los siguientes datos para impulsar las verificaciones de identidad entre funciones:
+
+<CardGroup cols={2}>
+  <Card title="Identidad de Discord" icon="discord" href="/es/features/verification">
+    El ID de usuario de Discord del miembro se registra como el identificador principal del vínculo. Esto nunca cambia, incluso si el miembro cambia su nombre de usuario de Discord.
+  </Card>
+
+  <Card title="Identidad de Roblox" icon="gamepad" href="/es/features/verification">
+    El ID de usuario de Roblox, el nombre de usuario y el nombre para mostrar se capturan en el momento de la verificación y se vinculan a la identidad de Discord.
+  </Card>
+</CardGroup>
+
+Este emparejamiento es lo que permite a VanguardTSB hacer referencia cruzada entre la identidad en el juego y la membresía en Discord para cada función posterior, desde la automatización de roles hasta los envíos de conteo de eliminaciones.
+
+## Asignación de Roles
+
+Después de que la verificación se completa, VanguardTSB puede evaluar automáticamente los datos de Roblox del miembro y asignar o remover roles de Discord según la configuración de tu servidor. Esto mantiene tu estructura de roles precisa sin trabajo manual por parte de los moderadores.
+
+Para aprender cómo mapear criterios de Roblox a roles específicos de Discord, consulta [Automatización de Roles](/es/features/role-automation).
+
+## Administrar Tu Cuenta Vinculada
+
+Los miembros pueden ver, revisar y administrar todas sus cuentas de Roblox vinculadas visitando el panel de control de cuentas de VanguardTSB en [https://vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account). Inicia sesión con Discord para ver qué cuentas de Roblox están actualmente vinculadas a tu perfil.
+
+<Warning>
+  Desvincular una cuenta de Roblox de tu perfil elimina los datos de verificación asociados. Una vez removida, VanguardTSB ya no te reconocerá como verificado en ningún servidor que dependiera de ese vínculo, y necesitarás volver a verificarte para recuperar el acceso a las funciones restringidas.
+</Warning>
+
+Los miembros también pueden contactar al servidor de soporte para solicitar la eliminación completa de sus datos de verificación en cualquier momento.
+
+<Tip>
+  Crea un canal dedicado `#verify` en tu servidor y restríngelo para que solo el comando `/verify` sea usable allí. Dirige a los nuevos miembros a ese canal en tu flujo de incorporación para mantener tus canales principales limpios y hacer que la verificación sea fácil de encontrar.
+</Tip>

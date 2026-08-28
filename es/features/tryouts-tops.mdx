@@ -1,0 +1,52 @@
+---
+title: "Ejecuta Tryouts y Tablas de Clasificación de Tops con VanguardTSB"
+sidebarTitle: "Tryouts y Tops"
+description: "Usa VanguardTSB para ejecutar tryouts estructurados de clanes de TSB con progresión de fases, y rastrea a los mejores jugadores a través de tablas de clasificación de conteo de eliminaciones revisadas por administradores."
+---
+
+VanguardTSB ofrece a los servidores de clanes de TSB un conjunto de herramientas estructuradas para dos de las partes más activas de la gestión comunitaria: reclutar nuevos miembros a través de tryouts organizados, y reconocer a jugadores habilidosos a través de tablas de clasificación de Tops. Ambos sistemas se gestionan mediante comandos del bot y están diseñados para reducir la carga de trabajo manual de tu equipo de moderación.
+
+## Tryouts
+
+Los tryouts permiten a los administradores del servidor ejecutar sesiones de reclutamiento estructuradas con etapas claramente definidas. Cuando un tryout está abierto, los miembros pueden aplicar a través del bot. Los administradores controlan cuándo el tryout abre y cierra, pueden rastrear solicitantes y gestionar cada envío a través del proceso.
+
+Como los tryouts están vinculados a la configuración de tu servidor, el bot puede hacer cumplir reglas como requerir verificación de membresía antes de permitir que alguien aplique, y puede notificar a los roles relevantes cuando llega una nueva solicitud.
+
+<Note>
+  Los miembros deben estar verificados antes de poder participar en tryouts. La verificación vincula su cuenta de Discord a su identidad de Roblox, que VanguardTSB usa para validar los datos del solicitante. Si un miembro aún no se ha verificado, dirígelo a la página de [Verificación](/es/features/verification) para comenzar.
+</Note>
+
+## Tabla de Clasificación de Tops
+
+La función de Tops permite a tu comunidad rastrear y celebrar a los jugadores de mejor desempeño basándose en el conteo de eliminaciones. Los miembros envían sus conteos de eliminaciones a través del bot, y los administradores revisan esos envíos antes de que aparezcan en la tabla de clasificación. Este paso de revisión evita que entradas inexactas o infladas lleguen al ranking público.
+
+Los datos de Tops están limitados a tu servidor, por lo que tu tabla de clasificación refleja la actividad de tu comunidad en lugar de un ranking global entre todos los servidores de VanguardTSB.
+
+## Fases
+
+Las fases dan tanto a los tryouts como a los procesos competitivos relacionados una progresión estructurada paso a paso. Los administradores definen las fases relevantes para su formato de tryout, por ejemplo:
+
+<Tabs>
+  <Tab title="Ejemplo de Flujo de Tryout">
+    | Fase | Descripción |
+    | --- | --- |
+    | **Aplicar** | El tryout está abierto y los miembros pueden enviar solicitudes |
+    | **Prueba** | Los solicitantes son probados en el juego; no se aceptan nuevas solicitudes |
+    | **Resultado** | Los administradores revisan el desempeño y anuncian los resultados |
+  </Tab>
+  <Tab title="Gestionar Fases">
+    Los administradores avanzan manualmente el tryout de una fase a otra usando comandos del bot. Cada transición puede activar un anuncio del bot para que los miembros siempre sepan en qué etapa se encuentra el tryout. Las fases pueden personalizarse para coincidir con el formato específico de tryout de tu servidor.
+  </Tab>
+</Tabs>
+
+Este enfoque por fases mantiene tu proceso de reclutamiento transparente y evita confusión sobre en qué etapa se encuentra actualmente el tryout.
+
+## Envíos de Conteo de Eliminaciones
+
+Los miembros envían sus conteos de eliminaciones usando el comando correspondiente del bot. Cada envío se registra con la identidad de Roblox verificada del miembro y una marca de tiempo, luego se mantiene a la espera de revisión del administrador antes de aparecer en la tabla de clasificación de Tops.
+
+<Info>
+  Los envíos de conteo de eliminaciones se almacenan como parte de los datos de tu servidor y se retienen de acuerdo con las prácticas de privacidad de VanguardTSB. Consulta la [Política de Privacidad](https://vtsb.discord-bot-network.com/privacy) para obtener detalles completos sobre cómo se recopilan, almacenan y retienen estos datos.
+</Info>
+
+Los administradores pueden aprobar o rechazar envíos a través del panel de control o comandos del bot. Los envíos rechazados se descartan y se puede notificar al miembro para que reenvíe con evidencia correcta.

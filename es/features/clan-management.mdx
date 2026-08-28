@@ -1,0 +1,49 @@
+---
+title: "Guerras de Clanes, Fases y Gestión de Alianzas en VanguardTSB"
+sidebarTitle: "Gestión de Clanes"
+description: "Declara guerras de clanes, administra fases estructuradas, registra resultados y construye alianzas entre clanes de TSB directamente dentro de tu servidor de Discord."
+---
+
+VanguardTSB ofrece a los servidores de clanes de TSB un conjunto de herramientas estructuradas para organizar actividad competitiva sin salir de Discord. Los administradores pueden declarar guerras contra clanes rivales, avanzar esas guerras a través de fases definidas, registrar resultados y mantener una red de alianzas, todo rastreado por el bot y visible para toda tu comunidad.
+
+## Guerras de Clanes
+
+Una guerra de clanes es una declaración competitiva formal entre dos clanes. Una vez declarada, VanguardTSB rastrea la guerra para que tus miembros siempre sepan el estado actual, contra quién están luchando y en qué fase se encuentra la guerra.
+
+Declarar una guerra crea un registro que persiste hasta que se resuelve o cancela. Los administradores del servidor gestionan todo el ciclo de vida, desde la declaración inicial hasta el resultado registrado, usando comandos del bot.
+
+<Info>
+  Los datos de guerra de clanes están vinculados a la configuración de tu servidor. Para configurar los canales, roles y permisos que VanguardTSB usa para anuncios de guerra y transiciones de fase, visita el panel web en [https://vtsb.discord-bot-network.com](https://vtsb.discord-bot-network.com) y navega a la configuración de tu servidor.
+</Info>
+
+## Fases
+
+Las fases dan a las guerras de clanes una progresión estructurada paso a paso en lugar de un único estado binario. Los administradores pueden definir y avanzar fases para representar etapas significativas en el conflicto, por ejemplo, pasar de una guerra activa a un período de enfriamiento o finalización.
+
+Cuando una fase termina, los administradores activan la transición manualmente, dando al liderazgo del clan control total sobre el ritmo y la cadencia de la competencia. Cada transición de fase puede activar anuncios del bot para mantener informada a tu comunidad en tiempo real.
+
+## Gestión de Alianzas
+
+Las alianzas te permiten registrar formalmente relaciones entre clanes o servidores amigos. VanguardTSB rastrea qué alianzas están activas, facilitando que los miembros comprendan la posición diplomática de tu servidor de un vistazo.
+
+Configurar una alianza requiere permisos de administrador. Una vez establecida, los datos de la alianza se almacenan en la configuración de tu servidor y pueden actualizarse o disolverse en cualquier momento a través de comandos del bot.
+
+## Declaraciones de Guerra
+
+Cuando estés listo para declarar una guerra, usa el comando correspondiente del bot y especifica el clan oponente. VanguardTSB registra la declaración con una marca de tiempo y la vincula al historial de guerras de tu servidor. Desde ese momento, todas las transiciones de fase y registros de resultados se adjuntan a la misma entrada de declaración, dándote una trazabilidad completa.
+
+Las declaraciones de guerra y sus resultados están limitadas a tu servidor, por lo que solo los miembros de tu comunidad pueden verlos, a menos que configures canales de anuncios compartidos con servidores aliados.
+
+## Preguntas Frecuentes
+
+<Accordion title="¿Puedo declarar una guerra contra múltiples clanes al mismo tiempo?">
+  VanguardTSB rastrea cada declaración de guerra como un registro separado. Puedes tener múltiples registros de guerra activos simultáneamente, cada uno con su propia progresión de fase independiente. No hay un límite estricto impuesto por el bot, pero ten en cuenta que gestionar muchas guerras concurrentes aumenta la carga administrativa para tu equipo de moderación.
+</Accordion>
+
+<Accordion title="¿Cómo se registran los resultados de guerra?">
+  Cuando una guerra concluye, un administrador registra el resultado usando el comando apropiado del bot. El resultado, ya sea victoria, derrota o empate, se adjunta a la declaración original y se almacena en el historial de guerras de tu servidor. Una vez registrado, el resultado es visible para tus miembros y contribuye al registro rastreado de tu clan.
+</Accordion>
+
+<Accordion title="¿Qué sucede cuando termina una fase de guerra?">
+  Terminar una fase no cierra automáticamente la guerra. Los administradores avanzan manualmente la guerra a la siguiente fase o la marcan como concluida una vez que la fase actual se completa. Esto da a tu liderazgo control total sobre los tiempos y evita que las guerras se cierren prematuramente debido a activadores automatizados.
+</Accordion>
