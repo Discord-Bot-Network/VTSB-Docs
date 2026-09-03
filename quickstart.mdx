@@ -4,7 +4,7 @@ sidebarTitle: "Quick Start"
 description: "Add VanguardTSB to your server, sign in to the dashboard, configure verification, and get your first member verified in just a few steps."
 ---
 
-This guide walks you through everything you need to go from a bare Discord server to a fully configured VanguardTSB setup. By the end, you'll have the bot installed, your dashboard account connected, a verification channel ready, and a clear path to exploring the rest of VanguardTSB's features. The whole process takes under ten minutes.
+This guide walks you through everything you need to go from a bare Discord server to a fully configured VanguardTSB setup. By the end, you'll have the bot installed, your dashboard account connected, verification roles configured, and a clear path to exploring the rest of VanguardTSB's features. The whole process takes under ten minutes.
 
 ## Setup Steps
 
@@ -16,26 +16,22 @@ This guide walks you through everything you need to go from a bare Discord serve
       Only servers where you hold administrator or Manage Server permissions will appear in the authorization dropdown.
     </Info>
   </Step>
-
   <Step title="Grant the Required Permissions">
     On the Discord authorization screen, review the permissions VanguardTSB is requesting. Keep all listed permissions enabled — the bot needs them to assign roles, send messages, and respond to slash commands correctly. Click **Authorize** to confirm and complete the bot invite.
   </Step>
-
   <Step title="Sign In to the Dashboard">
     Navigate to [vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) and click **Log in with Discord**. You'll be taken through a standard Discord OAuth flow. Once authenticated, your account and any eligible servers where VanguardTSB is installed will appear in your dashboard.
   </Step>
-
-  <Step title="Set Up a Verification Channel">
-    In the dashboard, open your server's configuration and designate a channel as your verification channel. This is where members will run the `/verify` command to link their Roblox accounts. Choose a channel that new members can access, such as a `#verify` or `#get-roles` channel, and make sure VanguardTSB has permission to send messages and embeds there.
+  <Step title="Configure Verification Roles and Permissions">
+    In the dashboard, open your server's configuration and set the roles VanguardTSB should grant (and remove) when a member is verified. Then grant the `verify` command permission to your staff or moderator roles from the permissions panel. `/verify` is a staff-run command, not something new members execute themselves.
   </Step>
-
-  <Step title="Verify as a Member">
-    Have a member (or test it yourself) head to the verification channel and run `/verify`. The bot will respond with a verification link. Clicking it opens the dashboard, where the user completes a **Cloudflare Turnstile** security challenge and enters their Roblox username to link their account. Once complete, the bot confirms the link and assigns any configured roles automatically.
+  <Step title="Set Up a Ticket or Manual Verification Flow">
+    Create a manual verification flow where a member opens a ticket (or otherwise contacts staff) to request verification. A staff member with the `verify` permission then runs `/verify` on that user, VanguardTSB links their Roblox account, and the configured roles are applied automatically.
   </Step>
 </Steps>
 
 <Tip>
-  Unlock advanced features — including expanded role automation, premium clan tools, and priority support — by upgrading to **VanguardTSB Premium** for $3 USD/month per server. Visit the [Premium overview](/premium/overview) to learn more.
+  Unlock advanced features — including expanded role automation, premium clan tools, and priority support — by upgrading to **VanguardTSB Premium** for \$3 USD/month per server. Visit the [Premium overview](/premium/overview) to learn more.
 </Tip>
 
 ## What to Do Next
@@ -46,12 +42,15 @@ With the bot installed and verification running, explore the rest of VanguardTSB
   <Card title="Verification" icon="shield-check" href="/features/verification">
     Dive deeper into verification settings, role mappings, and how to handle re-verification or account unlinking.
   </Card>
+
   <Card title="Clan Management" icon="flag" href="/features/clan-management">
     Set up clan roles, declare wars, manage alliances, and run tryouts for your community.
   </Card>
+
   <Card title="Web Dashboard" icon="gauge" href="/dashboard/overview">
     Explore every configuration option available to server admins from the VanguardTSB web dashboard.
   </Card>
+
   <Card title="Premium" icon="star" href="/premium/overview">
     Learn about Premium features and how to subscribe for your server.
   </Card>

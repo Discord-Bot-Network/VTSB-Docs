@@ -4,7 +4,7 @@ sidebarTitle: "Inicio Rápido"
 description: "Agrega VanguardTSB a tu servidor, inicia sesión en el panel de control, configura la verificación y verifica a tu primer miembro en pocos pasos."
 ---
 
-Esta guía te lleva de la mano para pasar de un servidor de Discord vacío a una configuración completa de VanguardTSB. Al finalizar, tendrás el bot instalado, tu cuenta del panel de control conectada, un canal de verificación listo y un camino claro para explorar el resto de las funciones de VanguardTSB. Todo el proceso toma menos de diez minutos.
+Esta guía te lleva de la mano para pasar de un servidor de Discord vacío a una configuración completa de VanguardTSB. Al finalizar, tendrás el bot instalado, tu cuenta del panel de control conectada, los roles de verificación configurados y un camino claro para explorar el resto de las funciones de VanguardTSB. Todo el proceso toma menos de diez minutos.
 
 ## Pasos de configuración
 
@@ -22,11 +22,11 @@ Esta guía te lleva de la mano para pasar de un servidor de Discord vacío a una
   <Step title="Inicia sesión en el panel de control">
     Ve a [vtsb.discord-bot-network.com/account](https://vtsb.discord-bot-network.com/account) y haz clic en **Log in with Discord**. Pasarás por un flujo estándar de OAuth de Discord. Una vez autenticado, tu cuenta y cualquier servidor elegible donde esté instalado VanguardTSB aparecerán en tu panel de control.
   </Step>
-  <Step title="Configura un canal de verificación">
-    En el panel de control, abre la configuración de tu servidor y designa un canal como tu canal de verificación. Aquí es donde los miembros ejecutarán el comando `/verify` para vincular sus cuentas de Roblox. Elige un canal al que los nuevos miembros puedan acceder, como un canal `#verify` o `#get-roles`, y asegúrate de que VanguardTSB tenga permiso para enviar mensajes e incrustaciones allí.
+  <Step title="Configura los roles y permisos de verificación">
+    En el panel de control, abre la configuración de tu servidor y define los roles que VanguardTSB debe otorgar (y quitar) cuando un miembro sea verificado. Luego concede el permiso del comando `verify` a tus roles de staff o moderadores desde el panel de permisos. `/verify` es un comando que ejecuta el staff, no algo que los nuevos miembros usen por sí mismos.
   </Step>
-  <Step title="Verifícate como miembro">
-    Pide a un miembro (o pruébalo tú mismo) que vaya al canal de verificación y ejecute `/verify`. El bot responderá con un enlace de verificación. Al hacer clic, se abre el panel de control, donde el usuario completa un desafío de seguridad de **Cloudflare Turnstile** e ingresa su nombre de usuario de Roblox para vincular su cuenta. Una vez completado, el bot confirma el enlace y asigna automáticamente cualquier rol configurado.
+  <Step title="Configura un flujo de tickets o verificación manual">
+    Crea un flujo de verificación manual donde el miembro abra un ticket (o contacte al staff de otra forma) para solicitar la verificación. Un miembro del staff con el permiso `verify` ejecuta `/verify` sobre ese usuario, VanguardTSB vincula su cuenta de Roblox y los roles configurados se aplican automáticamente.
   </Step>
 </Steps>
 

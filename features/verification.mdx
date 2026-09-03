@@ -8,20 +8,26 @@ Verification is the foundation of VanguardTSB. By linking a member's Discord acc
 
 ## How Verification Works
 
+Verification in VanguardTSB is a **staff-run** process. Members do not run `/verify` on themselves. Instead, they request verification (typically through a ticket system), and a moderator with the `verify` permission runs the command on their behalf. VanguardTSB then handles the identity check and applies the configured roles.
+
 <Steps>
-  <Step title="Run /verify">
-    The member runs the `/verify` slash command in your server's designated verification channel. VanguardTSB responds with a verification prompt.
+  <Step title="Member requests verification">
+    A new member opens a verification ticket (or uses whatever manual flow your staff set up) and provides their Roblox username so a moderator can verify them.
   </Step>
-  <Step title="Complete the Cloudflare Turnstile challenge">
-    A Cloudflare Turnstile security challenge appears inside the prompt. The member must complete this interactive challenge before proceeding.
+  <Step title="Staff runs /verify">
+    A staff member with the `verify` permission runs `/verify` on the requesting member, passing their Roblox username (and any other arguments your server requires, such as kill count).
   </Step>
-  <Step title="Enter a Roblox username">
-    After passing the security challenge, the member enters their Roblox username into the provided field. VanguardTSB looks up the corresponding Roblox account.
+  <Step title="Cloudflare Turnstile and lookup">
+    VanguardTSB performs a Cloudflare Turnstile check and looks up the Roblox account to confirm it exists and matches the requirements configured in `!config` → **Verification**.
   </Step>
   <Step title="Confirmation and role assignment">
-    VanguardTSB confirms the link and immediately applies any Discord roles your server has configured for verified members. The member is now verified and ready to use all bot features.
+    VanguardTSB stores the link and immediately applies (and removes) the Discord roles your server has configured for verified members. The member is now verified and ready to use the rest of the bot's features.
   </Step>
 </Steps>
+
+<Note>
+  `/verify` is permission-gated. By default only the server owner and administrators can run it; grant the `verify` permission to your staff roles through `/perms` so your moderators can verify members from tickets.
+</Note>
 
 <Note>
   Cloudflare Turnstile is an invisible-first challenge that distinguishes real users from automated scripts. It prevents bots and spammers from bulk-creating fake verified accounts in your server.
@@ -35,6 +41,7 @@ When a member successfully verifies, VanguardTSB securely stores the following d
   <Card title="Discord Identity" icon="discord" href="/features/verification">
     The member's Discord user ID is recorded as the primary identifier for the link. This never changes even if the member changes their Discord username.
   </Card>
+
   <Card title="Roblox Identity" icon="gamepad" href="/features/verification">
     The Roblox user ID, username, and display name are all captured at the time of verification and tied to the Discord identity.
   </Card>
@@ -59,5 +66,5 @@ Members can view, review, and manage all of their linked Roblox accounts by visi
 Members can also contact the support server to request full deletion of their verification data at any time.
 
 <Tip>
-  Create a dedicated `#verify` channel in your server and restrict it so only the `/verify` command is usable there. Point new members to that channel in your onboarding flow to keep your main channels clean and make verification easy to find.
+  Pair VanguardTSB with a ticket bot: have new members open a **verification ticket** where they share their Roblox username, and let your staff run `/verify` on them from inside the ticket. This keeps identity checks private, auditable, and out of your main channels.
 </Tip>
